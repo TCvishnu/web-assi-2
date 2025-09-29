@@ -11,6 +11,7 @@ $userId = $_SESSION['user_id'];
 $userName = $_SESSION['user_name'];
 $role = $_SESSION['role'];
 
+// Fetch enrolled courses
 $enrolledCourses = [];
 if ($role === 'student') {
     $stmt = $pdo->prepare("
@@ -31,8 +32,18 @@ if ($role === 'student') {
 <title>Dashboard</title>
 <style>
     body { font-family: Arial,sans-serif; background:#fff; color:#000; margin:0; }
-    header { background:#000; color:#fff; padding:15px 20px; display:flex; justify-content:space-between; }
-    header a { color:#fff; text-decoration:none; font-weight:bold; }
+    /* Navbar */
+    nav {
+        background:#000;
+        color:#fff;
+        display:flex;
+        justify-content:space-between;
+        padding:10px 20px;
+        align-items:center;
+    }
+    nav a { color:#fff; text-decoration:none; margin-left:15px; font-weight:bold; }
+    nav a:hover { text-decoration:underline; }
+    nav .brand { font-size:18px; font-weight:bold; }
     main { padding:20px; max-width:900px; margin:auto; }
     h1 { margin-bottom:20px; }
     .course { border:1px solid #000; padding:15px; margin-bottom:15px; border-radius:6px; }
@@ -43,10 +54,15 @@ if ($role === 'student') {
 </style>
 </head>
 <body>
-<header>
-    <div>Welcome, <?= htmlspecialchars($userName) ?></div>
-    <div><a href="logout.php">Logout</a></div>
-</header>
+<nav>
+    <div class="brand">E-Learning Platform</div>
+    <div>
+        <a href="dashboard">Dashboard</a>
+        <a href="courses">All Courses</a>
+        <a href="quizzes">Quizzes</a>
+        <a href="logout">Logout</a>
+    </div>
+</nav>
 
 <main>
     <h1>My Courses</h1>

@@ -5,14 +5,31 @@ if (php_sapi_name() === 'cli-server') {
     if (is_file($file)) {
         return false;
     } else {
-        if ($url['path'] === '/register') {
-            include 'register.php';
-        } elseif ($url['path'] === '/login') {
-            include 'login.php';
-        } elseif ($url['path'] === '/dashboard') {
-            include 'dashboard.php';
-        } else {
-            echo "404 Page not found";
+        // Routing
+        switch ($url['path']) {
+            case '/register':
+                include 'register.php';
+                break;
+            case '/login':
+                include 'login.php';
+                break;
+            case '/dashboard':
+                include 'dashboard.php';
+                break;
+            case '/courses':
+                include 'courses.php';
+                break;
+            case '/quizzes':
+                include 'quizzes.php';
+                break;
+            case '/logout':
+                include 'logout.php';
+                break;
+            default:
+                http_response_code(404);
+                echo "<h1>404 Page Not Found</h1>";
+                echo "<p>The page you are looking for does not exist.</p>";
+                break;
         }
     }
 }
