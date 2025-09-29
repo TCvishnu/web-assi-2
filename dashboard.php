@@ -54,31 +54,129 @@ if ($role === 'student') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard</title>
 <style>
-    body { font-family: Arial,sans-serif; background:#fff; color:#000; margin:0; }
+    body { 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        background: #6B73FF;
+        color: #333; 
+        margin: 0; 
+    }
+
     /* Navbar */
     nav {
-        background:#000;
-        color:#fff;
-        display:flex;
-        justify-content:space-between;
-        padding:10px 20px;
-        align-items:center;
+        background: #0d0d33;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 25px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
-    nav a { color:#fff; text-decoration:none; margin-left:15px; font-weight:bold; }
-    nav a:hover { text-decoration:underline; }
-    nav .brand { font-size:18px; font-weight:bold; }
-    main { padding:20px; max-width:900px; margin:auto; }
-    h1 { margin-bottom:20px; }
-    .course { border:1px solid #000; padding:15px; margin-bottom:15px; border-radius:6px; }
-    .course h3 { margin:0 0 10px 0; }
-    .course p { margin:0 0 5px 0; font-size:14px; }
-    .course a { display:inline-block; margin-top:10px; padding:8px 12px; background:#000; color:#fff; text-decoration:none; border-radius:4px; }
-    .course a:hover { background:#333; }
+
+    nav .brand {
+        font-size: 20px;
+        font-weight: 600;
+    }
+
+    nav a {
+        color: #6B73FF;
+        text-decoration: none;
+        margin-left: 15px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    nav a:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+    main {
+        padding: 25px;
+        max-width: 900px;
+        margin: 30px auto;
+    }
+
+    h1 {
+        color: #fff;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    /* Courses */
+    .course {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.2s;
+    }
+
+    .course:hover {
+        transform: translateY(-5px);
+    }
+
+    .course h3 {
+        margin: 0 0 10px 0;
+        color: #0d0d33;
+    }
+
+    .course p {
+        margin: 0 0 10px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .course a {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 15px;
+        background: #6B73FF;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .course a:hover {
+        background: #5a62e0;
+    }
+
+    /* Progress bar */
+    /* Progress bar */
+.progress-container {
+    background: #e0e0e0;
+    border-radius: 20px; /* Make container rounded */
+    overflow: hidden;
+    height: 28px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 100%;
+    background: #6B73FF; /* Blue accent */
+    text-align: center;
+    color: #fff;
+    font-weight: bold;
+    line-height: 28px;
+    transition: width 0.5s ease-in-out;
+    border-radius: 20px; /* Fully rounded ends */
+}
+
+
+    /* Empty courses text */
+    main p {
+        text-align: center;
+        font-size: 16px;
+        color: #fff;
+    }
 </style>
+
 </head>
 <body>
 <nav>
-    <div class="brand">E-Learning Platform</div>
+    <div class="brand">Welcome Nakhilesh to E-learning Platform</div>
     <div>
         <a href="dashboard">Dashboard</a>
         <a href="courses">All Courses</a>
@@ -98,11 +196,11 @@ if ($role === 'student') {
                 <p><?= htmlspecialchars($course['short_desc']) ?></p>
 
                 <!-- Progress bar -->
-                <div style="background:#ddd; border-radius:5px; overflow:hidden; margin:5px 0;">
-                    <div style="width:<?= $course['progress_percent'] ?>%; background:#28a745; padding:5px 0; text-align:center; color:#fff; font-weight:bold;">
-                        <?= $course['progress_percent'] ?>%
-                    </div>
-                </div>
+<div class="progress-container">
+    <div class="progress-bar" style="width: <?= $course['progress_percent'] ?>%;">
+        <?= $course['progress_percent'] ?>%
+    </div>
+</div>
 
                 <a href="lessons?course_id=<?= $course['id'] ?>">Go to Course</a>
             </div>

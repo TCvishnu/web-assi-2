@@ -34,90 +34,101 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Login</title>
 <style>
-
-    * {
-        box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-        font-family: Arial, sans-serif;
-        background-color: #fff;
-        color: #000;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #6B73FF, #000DFF);
         display: flex;
         justify-content: center;
         align-items: center;
         height: 100vh;
-        margin: 0;
     }
-
 
     .form-container {
-        border: 1px solid #000;
-        padding: 30px 25px;
-        border-radius: 6px;
-        max-width: 350px;
+        background: #fff;
+        padding: 40px 30px;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         width: 100%;
+        max-width: 400px;
+        text-align: center;
     }
-
 
     h2 {
-        text-align: center;
-        margin-bottom: 20px;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #333;
     }
-
-
-    input[type="email"],
-    input[type="password"],
-    button {
-        width: 100%;
-        padding: 10px;
-        margin-bottom: 15px;
-        font-size: 14px;
-        border-radius: 4px;
-    }
-
 
     input[type="email"],
     input[type="password"] {
-        border: 1px solid #000;
-        background: #fff;
-        color: #000;
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        transition: 0.3s;
     }
 
-    input:focus {
-        outline: 2px solid #000;
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+        border-color: #6B73FF;
+        box-shadow: 0 0 5px rgba(107,115,255,0.5);
+        outline: none;
     }
-
 
     button {
-        background: #000;
-        color: #fff;
+        width: 100%;
+        padding: 12px;
+        background: #6B73FF;
         border: none;
+        border-radius: 8px;
         font-size: 16px;
+        color: #fff;
         cursor: pointer;
+        transition: 0.3s;
     }
 
     button:hover {
-        background: #333;
+        background: #5a62e0;
     }
 
-
     .form-container p {
-        text-align: center;
-        font-size: 12px;
-        margin-top: 15px;
+        margin-top: 20px;
+        font-size: 13px;
+        color: #555;
     }
 
     .form-container a {
-        color: blue;
+        color: #6B73FF;
         text-decoration: none;
+        font-weight: 500;
     }
 
     .form-container a:hover {
         text-decoration: underline;
     }
+
+    .alert {
+        padding: 12px;
+        margin-bottom: 15px;
+        border-radius: 6px;
+        font-size: 14px;
+    }
+
+    .alert-success {
+        background: #e6f7e6;
+        color: #2d8a2d;
+    }
+
+    .alert-error {
+        background: #fde2e2;
+        color: #c0392b;
+    }
 </style>
+
 </head>
 <body>
 <div class="form-container">

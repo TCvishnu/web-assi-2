@@ -51,22 +51,132 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['course_id'])) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>All Courses</title>
 <style>
-    body { font-family: Arial,sans-serif; background:#fff; color:#000; margin:0; }
-    header { background:#000; color:#fff; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; }
-    header a { color:#fff; text-decoration:none; font-weight:bold; margin-left:15px; }
-    main { padding:20px; max-width:1000px; margin:auto; }
-    h1 { margin-bottom:20px; }
-    .message { background:#e0ffe0; padding:10px; border:1px solid #0a0; margin-bottom:15px; border-radius:4px; }
-    .course { border:1px solid #000; padding:15px; margin-bottom:15px; border-radius:6px; display:flex; gap:15px; align-items:center; }
-    .course img { width:120px; height:80px; object-fit:cover; border-radius:4px; }
-    .course-details { flex:1; }
-    .course-details h3 { margin:0 0 5px 0; }
-    .course-details p { margin:0 0 5px 0; font-size:14px; }
-    .course-details small { color:#555; }
-    .course form button { padding:8px 12px; background:#000; color:#fff; border:none; border-radius:4px; cursor:pointer; }
-    .course form button:hover { background:#333; }
-    .enrolled-box { padding:8px 12px; background:#4CAF50; color:#fff; border-radius:4px; font-weight:bold; text-align:center; }
+    body { 
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+        background: linear-gradient(135deg, #6B73FF, #000DFF); 
+        color: #333; 
+        margin: 0; 
+    }
+
+    header {
+        background: #0d0d33;
+        color: #fff;
+        padding: 15px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    header a {
+        color: #6B73FF;
+        text-decoration: none;
+        font-weight: 500;
+        margin-left: 15px;
+        transition: 0.3s;
+    }
+
+    header a:hover {
+        color: #fff;
+        text-decoration: underline;
+    }
+
+    main {
+        padding: 25px;
+        max-width: 1000px;
+        margin: 30px auto;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #fff;
+    }
+
+    .message {
+        background: #e6f7e6;
+        color: #2d8a2d;
+        padding: 12px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    .course {
+        background: #fff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.2s;
+    }
+
+    .course:hover {
+        transform: translateY(-5px);
+    }
+
+    .course img {
+        width: 140px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+
+    .course-details {
+        flex: 1;
+    }
+
+    .course-details h3 {
+        margin: 0 0 10px 0;
+        color: #0d0d33;
+    }
+
+    .course-details p {
+        margin: 0 0 8px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .course-details small {
+        color: #777;
+    }
+
+    .course form button {
+        padding: 10px 16px;
+        background: #6B73FF;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .course form button:hover {
+        background: #5a62e0;
+    }
+
+    .enrolled-box {
+        padding: 10px 16px;
+        background: #28a745;
+        color: #fff;
+        border-radius: 8px;
+        font-weight: bold;
+        text-align: center;
+    }
+
+    main p {
+        text-align: center;
+        color: #fff;
+        font-size: 16px;
+    }
 </style>
+
 </head>
 <body>
 <header>

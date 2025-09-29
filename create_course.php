@@ -27,102 +27,113 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Course</title>
+<title>Create New Course</title>
 <style>
+    /* Base */
     body {
-        font-family: Arial, sans-serif;
-        background: #f4f4f4;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         margin: 0;
-        padding: 0;
+        background: #6B73FF;
+        background: linear-gradient(135deg, #6B73FF, #000D33);
+        color: #fff;
     }
 
     nav {
-        background: #000;
-        color: #fff;
+        background: #0d0d33;
+        padding: 15px 25px;
         display: flex;
         justify-content: space-between;
-        padding: 15px 20px;
         align-items: center;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
     }
 
     nav .brand {
-        font-size: 20px;
-        font-weight: bold;
+        font-size: 22px;
+        font-weight: 600;
     }
 
     nav a {
-        color: #fff;
+        color: #6B73FF;
         text-decoration: none;
         margin-left: 15px;
-        font-weight: bold;
+        font-weight: 500;
+        transition: 0.3s;
     }
 
     nav a:hover {
+        color: #fff;
         text-decoration: underline;
     }
 
     main {
-        max-width: 700px;
-        margin: 40px auto;
+        max-width: 600px;
+        margin: 50px auto;
         background: #fff;
-        padding: 30px;
-        border-radius: 8px;
-        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        color: #0d0d33;
+        border-radius: 16px;
+        padding: 30px 25px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25);
     }
 
     h1 {
         text-align: center;
         margin-bottom: 25px;
+        font-size: 28px;
+        color: #0d0d33;
     }
 
     form input[type="text"],
     form textarea {
         width: 100%;
-        padding: 12px;
-        margin-bottom: 15px;
-        border: 1px solid #000;
-        border-radius: 5px;
-        font-size: 14px;
-        resize: vertical;
+        padding: 14px 15px;
+        margin-bottom: 20px;
+        border: 1px solid #6B73FF;
+        border-radius: 12px;
+        font-size: 15px;
+        transition: border 0.3s, box-shadow 0.3s;
     }
 
-    form input:focus,
+    form input[type="text"]:focus,
     form textarea:focus {
-        outline: 2px solid #000;
+        outline: none;
+        border-color: #5a62e0;
+        box-shadow: 0 0 8px rgba(107, 115, 255, 0.5);
     }
 
     form button {
-        background: #000;
-        color: #fff;
-        padding: 12px 20px;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-        font-weight: bold;
-        cursor: pointer;
         width: 100%;
-        transition: background 0.3s ease;
+        padding: 14px 0;
+        border: none;
+        border-radius: 12px;
+        background: #6B73FF;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.2s;
     }
 
     form button:hover {
-        background: #333;
+        background: #5a62e0;
+        transform: translateY(-2px);
     }
 
     .back-link {
         display: inline-block;
-        margin-top: 15px;
+        margin-top: 20px;
         text-decoration: none;
-        color: #000;
-        font-weight: bold;
-        transition: color 0.3s ease;
+        color: #6B73FF;
+        font-weight: 600;
+        transition: color 0.3s;
     }
 
     .back-link:hover {
-        color: #555;
+        color: #5a62e0;
     }
 </style>
 </head>
 <body>
+
 <nav>
     <div class="brand">Instructor Panel</div>
     <div>
@@ -141,5 +152,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
     <a class="back-link" href="instructor_dashboard.php">&larr; Back to Dashboard</a>
 </main>
+
 </body>
 </html>

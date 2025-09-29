@@ -67,20 +67,109 @@ foreach ($quizzes as $quiz) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Enrolled Students</title>
 <style>
-body { font-family: Arial,sans-serif; background: #f4f4f4; margin:0; padding:0; }
-nav { background:#000; color:#fff; display:flex; justify-content:space-between; padding:15px 20px; }
-nav a { color:#fff; text-decoration:none; margin-left:15px; font-weight:bold; }
-main { max-width:1000px; margin:40px auto; padding:20px; background:#fff; border-radius:8px; box-shadow:0 5px 15px rgba(0,0,0,0.1); }
-table { width:100%; border-collapse:collapse; margin-top:20px; }
-th, td { padding:10px; border:1px solid #ddd; text-align:left; }
-th { background:#000; color:#fff; }
-.back-link { display:inline-block; margin-top:20px; padding:10px 15px; background:#000; color:#fff; text-decoration:none; border-radius:5px; font-weight:bold; transition:0.3s; }
-.back-link:hover { background:#333; }
+/* Base styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #6B73FF;
+    background: linear-gradient(135deg, #6B73FF, #000D33);
+    margin: 0;
+    color: #0d0d33;
+}
+
+/* Navbar */
+nav {
+    background: #0d0d33;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    align-items: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+nav a {
+    color: #6B73FF;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* Main content */
+main {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 30px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+/* Table styling */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+}
+
+th {
+    background: #6B73FF;
+    color: #fff;
+    font-weight: 600;
+}
+
+tr:nth-child(even) td {
+    background: #f3f6ff;
+}
+
+tr:hover td {
+    background: #e0e7ff;
+    transition: 0.3s;
+}
+
+/* Back button */
+.back-link {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 12px 20px;
+    background: #6B73FF;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.back-link:hover {
+    background: #5a62e0;
+    transform: translateY(-2px);
+}
 </style>
 </head>
 <body>
+
 <nav>
-    <div class="brand">Instructor Panel</div>
+    <div class="brand">Students Enrolled</div>
     <div>
         <a href="instructor_dashboard.php">Dashboard</a>
         <a href="logout.php">Logout</a>
@@ -91,7 +180,7 @@ th { background:#000; color:#fff; }
 <h1>Students Enrolled in: <?= htmlspecialchars($course['title']) ?></h1>
 
 <?php if (empty($students)): ?>
-    <p>No students enrolled yet.</p>
+    <p style="text-align:center; font-size:16px;">No students enrolled yet.</p>
 <?php else: ?>
     <table>
         <tr>
@@ -117,5 +206,6 @@ th { background:#000; color:#fff; }
 
 <a class="back-link" href="ins-dashboard">&larr; Back to Course</a>
 </main>
+
 </body>
 </html>

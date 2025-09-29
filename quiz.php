@@ -76,81 +76,195 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
 <head>
     <title><?= htmlspecialchars($quiz['title']) ?></title>
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; background: #f4f4f4; }
-        h1 { margin-bottom: 20px; }
-        .question { margin-bottom: 15px; padding: 10px; background: #fff; border-radius: 5px; }
-        .correct { background: #e0ffe0; padding: 5px; border-radius: 3px; display: inline-block; }
-        .incorrect { background: #ffe0e0; padding: 5px; border-radius: 3px; display: inline-block; }
-        button { padding: 10px 15px; background: #000; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
-        button:hover { background: #333; }
-        .message { padding: 10px; margin-bottom: 20px; border-radius: 5px; }
-        .success { background: #e0ffe0; border: 1px solid #0a0; }
-        label { cursor: pointer; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #6B73FF; 
+            color: #333; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        header {
+            background: #0d0d33;
+            color: #fff;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        header a {
+            color: #6B73FF;
+            text-decoration: none;
+            margin-left: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        header a:hover {
+            color: #fff;
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .question p {
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0d0d33;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #f0f0f0;
+        }
+
+        label:hover {
+            background: #e0e0ff;
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        .correct {
+            background: #6BFFB8; /* green accent */
+            color: #0d0d33;
+        }
+
+        .incorrect {
+            background: #FF6B6B; /* red accent */
+            color: #fff;
+        }
+
+        button, .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        button {
+            background: #6B73FF;
+            color: #fff;
+        }
+
+        button:hover {
+            background: #5a62e0;
+        }
 
         .back-link {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 10px 15px;
-            background-color: #000;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
-            transition: background 0.3s ease;
+            background: #0d0d33;
+            color: #6B73FF;
         }
 
         .back-link:hover {
-            background-color: #333;
+            background: #0d0d33;
+            color: #fff;
+        }
+
+        .message {
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            background: #fff;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .success {
+            border-left: 5px solid #6BFFB8;
+            color: #0d0d33;
         }
     </style>
 </head>
 <body>
-
-<h1><?= htmlspecialchars($quiz['title']) ?></h1>
-
-<?php if ($submitted || $previousAttempt): ?>
-    <div class="message success">
-        <?php if ($submitted): ?>
-            <p>Quiz submitted! You scored <?= $score ?> / <?= $maxScore ?></p>
-        <?php else: ?>
-            <p>You have already attempted this quiz. Your score: <?= $previousAttempt['score'] ?></p>
-        <?php endif; ?>
+<header>
+    <div><?= htmlspecialchars($quiz['title']) ?></div>
+    <div>
+        <a href="dashboard">Dashboard</a>
+        <a href="courses">All Courses</a>
+        <a href="logout">Logout</a>
     </div>
-<?php endif; ?>
+</header>
 
-<form method="POST">
-    <?php foreach ($questions as $q): ?>
-        <?php
-            $choices = $q['type'] === 'mcq' ? json_decode($q['choices_json'], true) : [];
-            $correctAnswers = json_decode($q['correct_json'], true);
-            $userAnswer = $submitted ? json_decode($answer ?? '', true) : null;
-        ?>
-        <div class="question">
-            <p><strong><?= htmlspecialchars($q['stem']) ?></strong></p>
-            <?php if ($q['type'] === 'mcq'): ?>
-                <?php foreach ($choices as $key => $val): ?>
-                    <?php
-                        $isUserChoice = ($submitted || $previousAttempt) && $key == $userAnswer;
-                        $isCorrectChoice = ($submitted || $previousAttempt) && in_array($key, $correctAnswers);
-                        $class = '';
-                        if ($isUserChoice) $class = $isCorrectChoice ? 'correct' : 'incorrect';
-                    ?>
-                    <label class="<?= $class ?>">
-                        <input type="radio" name="q<?= $q['id'] ?>" value="<?= $key ?>" <?= ($submitted || $previousAttempt) ? 'disabled' : '' ?>>
-                        <?= htmlspecialchars($val) ?>
-                        <?php if ($class === 'correct'): ?>✔<?php elseif ($class === 'incorrect'): ?>✖<?php endif; ?>
-                    </label><br>
-                <?php endforeach; ?>
+<main>
+    <h1><?= htmlspecialchars($quiz['title']) ?></h1>
+
+    <?php if ($submitted || $previousAttempt): ?>
+        <div class="message success">
+            <?php if ($submitted): ?>
+                <p>Quiz submitted! You scored <?= $score ?> / <?= $maxScore ?></p>
+            <?php else: ?>
+                <p>You can only attempt the quiz once. Your score: <?= $previousAttempt['score'] ?></p>
             <?php endif; ?>
         </div>
-    <?php endforeach; ?>
-
-    <?php if (!$submitted && !$previousAttempt): ?>
-        <button type="submit">Submit Quiz</button>
     <?php endif; ?>
-</form>
 
-<p><a class="back-link" href="lessons?course_id=<?= $courseId ?>">Back to Lessons</a></p>
+    <form method="POST">
+        <?php foreach ($questions as $q): ?>
+            <?php
+                $choices = $q['type'] === 'mcq' ? json_decode($q['choices_json'], true) : [];
+                $correctAnswers = json_decode($q['correct_json'], true);
+                $userAnswer = $submitted ? json_decode($answer ?? '', true) : null;
+            ?>
+            <div class="question">
+                <p><?= htmlspecialchars($q['stem']) ?></p>
+                <?php if ($q['type'] === 'mcq'): ?>
+                    <?php foreach ($choices as $key => $val): ?>
+                        <?php
+                            $isUserChoice = ($submitted || $previousAttempt) && $key == $userAnswer;
+                            $isCorrectChoice = ($submitted || $previousAttempt) && in_array($key, $correctAnswers);
+                            $class = '';
+                            if ($isUserChoice) $class = $isCorrectChoice ? 'correct' : 'incorrect';
+                        ?>
+                        <label class="<?= $class ?>">
+                            <input type="radio" name="q<?= $q['id'] ?>" value="<?= $key ?>" <?= ($submitted || $previousAttempt) ? 'disabled' : '' ?>>
+                            <?= htmlspecialchars($val) ?>
+                            <?php if ($class === 'correct'): ?>✔<?php elseif ($class === 'incorrect'): ?>✖<?php endif; ?>
+                        </label>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+            </div>
+        <?php endforeach; ?>
 
+        <?php if (!$submitted && !$previousAttempt): ?>
+            <button type="submit">Submit Quiz</button>
+        <?php endif; ?>
+    </form>
+
+    <a class="back-link" href="lessons?course_id=<?= $courseId ?>">Back to Lessons</a>
+</main>
 </body>
 </html>
