@@ -9,6 +9,8 @@ if (php_sapi_name() === 'cli-server') {
             include 'register.php';
         } elseif ($url['path'] === '/login') {
             include 'login.php';
+        } elseif ($url['path'] === '/dashboard') {
+            include 'dashboard.php';
         } else {
             echo "404 Page not found";
         }
