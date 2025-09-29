@@ -25,6 +25,9 @@ if (php_sapi_name() === 'cli-server') {
             case '/lessons':
                 include 'lessons.php';
                 break;
+            case '/view-lesson':
+                include 'view_lesson.php';
+                break;
             default:
                 http_response_code(404);
                 echo "<h1>404 Page Not Found</h1>";

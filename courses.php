@@ -74,7 +74,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['course_id'])) {
     <div>
         <a href="dashboard">Dashboard</a>
         <a href="courses">All Courses</a>
-        <a href="quizzes">Quizzes</a>
         <a href="logout">Logout</a>
     </div>
 </header>
