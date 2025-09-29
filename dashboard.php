@@ -59,7 +59,6 @@ if ($role === 'student') {
     <div>
         <a href="dashboard">Dashboard</a>
         <a href="courses">All Courses</a>
-        <a href="quizzes">Quizzes</a>
         <a href="logout">Logout</a>
     </div>
 </nav>

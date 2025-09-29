@@ -19,11 +19,11 @@ if (php_sapi_name() === 'cli-server') {
             case '/courses':
                 include 'courses.php';
                 break;
-            case '/quizzes':
-                include 'quizzes.php';
-                break;
             case '/logout':
                 include 'logout.php';
+                break;
+            case '/lessons':
+                include 'lessons.php';
                 break;
             default:
                 http_response_code(404);
