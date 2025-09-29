@@ -8,22 +8,45 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $userId = $_SESSION['user_id'];
-$userName = $_SESSION['user_name'];
 $role = $_SESSION['role'];
 
-// Fetch enrolled courses
 $enrolledCourses = [];
 if ($role === 'student') {
+
     $stmt = $pdo->prepare("
-        SELECT c.id, c.title, c.short_desc, e.progress_percent
+        SELECT c.id, c.title, c.short_desc
         FROM enrollments e
         JOIN courses c ON e.course_id = c.id
         WHERE e.user_id = ?
     ");
     $stmt->execute([$userId]);
-    $enrolledCourses = $stmt->fetchAll();
+    $courses = $stmt->fetchAll();
+
+    foreach ($courses as $course) {
+
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM lessons WHERE course_id = ?");
+        $stmt->execute([$course['id']]);
+        $totalLessons = $stmt->fetchColumn();
+
+        $stmt = $pdo->prepare("
+            SELECT COUNT(DISTINCT l.id)
+            FROM lessons l
+            LEFT JOIN progress_events p ON l.id = p.lesson_id AND p.user_id = ? AND p.event_type = 'complete'
+            LEFT JOIN quizzes qz ON l.id = qz.lesson_id
+            LEFT JOIN quiz_attempts qa ON qz.id = qa.quiz_id AND qa.user_id = ?
+            WHERE l.course_id = ? AND (p.id IS NOT NULL OR qa.id IS NOT NULL)
+        ");
+        $stmt->execute([$userId, $userId, $course['id']]);
+        $completed = $stmt->fetchColumn();
+
+        $course['progress_percent'] = $totalLessons > 0 ? round(($completed / $totalLessons) * 100) : 0;
+
+        $enrolledCourses[] = $course;
+    }
 }
 ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,7 +96,14 @@ if ($role === 'student') {
             <div class="course">
                 <h3><?= htmlspecialchars($course['title']) ?></h3>
                 <p><?= htmlspecialchars($course['short_desc']) ?></p>
-                <p>Progress: <?= $course['progress_percent'] ?? 0 ?>%</p>
+
+                <!-- Progress bar -->
+                <div style="background:#ddd; border-radius:5px; overflow:hidden; margin:5px 0;">
+                    <div style="width:<?= $course['progress_percent'] ?>%; background:#28a745; padding:5px 0; text-align:center; color:#fff; font-weight:bold;">
+                        <?= $course['progress_percent'] ?>%
+                    </div>
+                </div>
+
                 <a href="lessons?course_id=<?= $course['id'] ?>">Go to Course</a>
             </div>
         <?php endforeach; ?>
