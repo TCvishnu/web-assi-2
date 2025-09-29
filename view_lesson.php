@@ -27,6 +27,23 @@ $pdo->prepare("INSERT INTO progress_events (user_id, lesson_id, course_id, event
 <html>
 <head>
     <title><?= htmlspecialchars($lesson['title']) ?></title>
+    <style>
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: #333;
+        }
+    </style>
 </head>
 <body>
     <h1><?= htmlspecialchars($lesson['title']) ?></h1>
@@ -46,6 +63,6 @@ $pdo->prepare("INSERT INTO progress_events (user_id, lesson_id, course_id, event
         <a href="quiz.php?lesson_id=<?= $lesson['id'] ?>">Take Quiz</a>
     <?php endif; ?>
 
-    <p><a href="lessons.php?course_id=<?= $lesson['course_id'] ?>">Back to Lessons</a></p>
+    <p><a class="back-link" href="lessons?course_id=<?= $lesson['course_id'] ?>">Back to Lessons</a></p>
 </body>
 </html>

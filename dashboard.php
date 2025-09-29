@@ -74,7 +74,7 @@ if ($role === 'student') {
                 <h3><?= htmlspecialchars($course['title']) ?></h3>
                 <p><?= htmlspecialchars($course['short_desc']) ?></p>
                 <p>Progress: <?= $course['progress_percent'] ?? 0 ?>%</p>
-                <a href="lessons.php?course_id=<?= $course['id'] ?>">Go to Course</a>
+                <a href="lessons?course_id=<?= $course['id'] ?>">Go to Course</a>
             </div>
         <?php endforeach; ?>
     <?php endif; ?>

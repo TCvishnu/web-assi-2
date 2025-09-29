@@ -30,6 +30,12 @@ $submitted = false;
 $score = 0;
 $maxScore = 0;
 
+$stmt = $pdo->prepare("SELECT course_id FROM lessons WHERE id = ?");
+$stmt->execute([$lessonId]);
+$lessonRow = $stmt->fetch();
+$courseId = $lessonRow['course_id'] ?? 0;
+
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
     $pdo->prepare("INSERT INTO quiz_attempts (quiz_id, user_id) VALUES (?, ?)")->execute([$quiz['id'], $userId]);
     $attemptId = $pdo->lastInsertId();
@@ -138,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
     <?php endif; ?>
 </form>
 
-<p><a class="back-link" href="/lessons?course_id=<?= $lessonId ?>">Back to Lesson</a></p>
+<p><a class="back-link" href="lessons.php?course_id=<?= $courseId ?>">Back to Lessons</a></p>
 
 </body>
 </html>
