@@ -139,6 +139,7 @@ $courses = $stmt->fetchAll();
                     <h3><?= htmlspecialchars($course['title']) ?></h3>
                     <p>Status: <?= ucfirst($course['status']) ?></p>
                     <a href="manage_course.php?course_id=<?= $course['id'] ?>">Manage Course</a>
+                    <a href="course_students.php?course_id=<?= $course['id'] ?>">View Enrolled Students</a>
                 </div>
             <?php endforeach; ?>
         <?php endif; ?>
