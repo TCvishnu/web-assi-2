@@ -10,18 +10,18 @@ if (!isset($_SESSION['user_id'])) {
 $userId = $_SESSION['user_id'];
 $lessonId = $_GET['lesson_id'] ?? 0;
 
-// Fetch quiz
+
 $stmt = $pdo->prepare("SELECT * FROM quizzes WHERE lesson_id = ?");
 $stmt->execute([$lessonId]);
 $quiz = $stmt->fetch();
 if (!$quiz) die("Quiz not found for this lesson.");
 
-// Fetch questions
+
 $stmt = $pdo->prepare("SELECT * FROM questions WHERE quiz_id = ?");
 $stmt->execute([$quiz['id']]);
 $questions = $stmt->fetchAll();
 
-// Check if user already attempted
+
 $stmt = $pdo->prepare("SELECT * FROM quiz_attempts WHERE quiz_id = ? AND user_id = ?");
 $stmt->execute([$quiz['id'], $userId]);
 $previousAttempt = $stmt->fetch();
@@ -61,6 +61,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
 
     $pdo->prepare("UPDATE quiz_attempts SET score = ?, finished_at = NOW(), graded = 1 WHERE id = ?")
         ->execute([$score, $attemptId]);
+    
+    $pdo->prepare("
+        INSERT INTO progress_events (user_id, lesson_id, course_id, event_type)
+        VALUES (?, ?, ?, 'quiz_complete')
+    ")->execute([$userId, $lessonId, $courseId]);
+
 
     $submitted = true;
 }
@@ -144,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
     <?php endif; ?>
 </form>
 
-<p><a class="back-link" href="lessons.php?course_id=<?= $courseId ?>">Back to Lessons</a></p>
+<p><a class="back-link" href="lessons?course_id=<?= $courseId ?>">Back to Lessons</a></p>
 
 </body>
 </html>
