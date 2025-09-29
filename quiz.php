@@ -74,6 +74,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
         .message { padding: 10px; margin-bottom: 20px; border-radius: 5px; }
         .success { background: #e0ffe0; border: 1px solid #0a0; }
         label { cursor: pointer; }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #000;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+
+        .back-link:hover {
+            background-color: #333;
+        }
     </style>
 </head>
 <body>
@@ -122,6 +138,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$previousAttempt) {
     <?php endif; ?>
 </form>
 
-<p><a href="view_lesson.php?lesson_id=<?= $lessonId ?>">Back to Lesson</a></p>
+<p><a class="back-link" href="/lessons?course_id=<?= $lessonId ?>">Back to Lesson</a></p>
+
 </body>
 </html>

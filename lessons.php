@@ -80,7 +80,7 @@ if ($role === 'student') {
                 <?php if ($role === 'student'): ?>
                     <?php if ($isEnrolled): ?>
                         <?php if ($lesson['content_type'] === 'quiz'): ?>
-                            <a href="quiz.php?lesson_id=<?= $lesson['id'] ?>">Take Quiz</a>
+                            <a href="quiz?lesson_id=<?= $lesson['id'] ?>">Take Quiz</a>
                         <?php else: ?>
                             <a href="view-lesson?lesson_id=<?= $lesson['id'] ?>">View Lesson</a>
                         <?php endif; ?>
