@@ -13,8 +13,15 @@ if (php_sapi_name() === 'cli-server') {
             case '/login':
                 include 'login.php';
                 break;
+            case '/ins-login':
+                include 'instructor_login.php';
+                break;
             case '/dashboard':
                 include 'dashboard.php';
+                break;
+            
+            case '/ins-dashboard':
+                include 'instructor_dashboard.php';
                 break;
             case '/courses':
                 include 'courses.php';
